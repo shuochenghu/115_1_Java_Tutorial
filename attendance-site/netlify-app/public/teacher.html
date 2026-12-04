@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>點名管理（教師）</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wide">
+  <h1>點名管理</h1>
+  <p class="sub">物件導向程式設計與 AI 協作・資管 AI 科傳二乙</p>
+
+  <section id="login" class="card" style="max-width:420px">
+    <label for="pw">教師密碼</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button id="btn-login" class="block">登入</button>
+    <div id="login-msg" class="msg"></div>
+  </section>
+
+  <div id="app" class="hidden">
+    <!-- 進行中的場次：投影給學生看 -->
+    <section id="live" class="card hidden">
+      <div class="projector">
+        <div>
+          <div class="muted" id="live-title"></div>
+          <div class="muted">點名網址 <strong id="live-url"></strong></div>
+          <div class="muted" style="margin-top:8px">點名代碼</div>
+          <div class="code" id="live-code"></div>
+          <div class="row" style="margin-top:10px">
+            <span class="stat" id="live-count"></span>
+            <span class="muted" id="live-late"></span>
+          </div>
+        </div>
+        <div id="qr"></div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button id="btn-close" class="danger">結束點名</button>
+        <button id="btn-rotate" class="ghost">換新代碼</button>
+        <button id="btn-view-live" class="ghost">查看名單</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>開始新的點名</h2>
+      <div class="row">
+        <div class="grow"><label for="new-title">場次名稱（留空則用日期時間）</label><input id="new-title" type="text" placeholder="例如 第 13 週"></div>
+        <div style="width:150px"><label for="new-late">幾分鐘後算遲到</label><input id="new-late" type="number" min="0" max="180" value="10"></div>
+        <button id="btn-open" style="align-self:flex-end">開始點名</button>
+      </div>
+      <div id="open-msg" class="msg"></div>
+    </section>
+
+    <section class="card">
+      <h2>登記請假</h2>
+      <div class="row">
+        <div class="grow"><label for="leave-session">場次</label><select id="leave-session"></select></div>
+        <div style="width:160px"><label for="leave-type">假別</label>
+          <select id="leave-type"><option>請假(病假)</option><option>請假(事假)</option></select></div>
+      </div>
+      <label for="leave-ids" style="margin-top:12px">學號（可一次輸入多位，用空白、逗號或換行分隔）</label>
+      <input id="leave-ids" type="text" autocomplete="off" placeholder="例如 A114222002, A114222004">
+      <button id="btn-leave" style="margin-top:12px">登記請假</button>
+      <p class="muted" style="margin-top:8px">已點名的學生也會改成請假；要取消請假，在場次名單裡把狀態改回即可。</p>
+      <div id="leave-msg" class="msg"></div>
+    </section>
+
+    <section class="card">
+      <h2>名單與 Excel</h2>
+      <p id="roster-info" class="muted"></p>
+      <div class="row">
+        <button id="btn-export">下載更新後的 Excel</button>
+        <label class="ghost" style="margin:0"><input id="file" type="file" accept=".xlsx" class="hidden"><span class="pill" style="cursor:pointer;padding:10px 16px">上傳新的名單 Excel</span></label>
+      </div>
+      <p class="muted" style="margin-top:10px">下載的檔案是你上傳的原始 Excel：每個勾選「寫入 Excel」的場次會在明細表新增一欄（新的在左），統計表的次數也會一併加上。沒點名的學生記為「未到」。上傳新的匯出檔後，舊場次不會再重複寫入。</p>
+      <div id="roster-msg" class="msg"></div>
+    </section>
+
+    <section class="card">
+      <h2>點名場次</h2>
+      <table>
+        <thead><tr><th>場次</th><th>時間</th><th>狀態</th><th>已點</th><th>寫入 Excel</th><th></th></tr></thead>
+        <tbody id="sessions"></tbody>
+      </table>
+    </section>
+
+    <section id="detail" class="card hidden">
+      <div class="row" style="justify-content:space-between">
+        <h2 id="detail-title" style="margin:0"></h2>
+        <button id="btn-hide" class="ghost small">收起</button>
+      </div>
+      <p class="muted" id="detail-sum"></p>
+      <table>
+        <thead><tr><th>學號</th><th>姓名</th><th>狀態</th><th>時間</th></tr></thead>
+        <tbody id="detail-rows"></tbody>
+      </table>
+    </section>
+  </div>
+</main>
+<script src="/qrcode.js"></script>
+<script src="/teacher.js"></script>
+</body>
+</html>

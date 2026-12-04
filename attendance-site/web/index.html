@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182d29">
+  <title>課堂點名｜物件導向程式設計與 AI 協作</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/student.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="shell heading">
+      <span class="mark" aria-hidden="true">✓</span>
+      <span>物件導向程式設計與 AI 協作</span>
+    </div>
+  </header>
+  <main class="shell composition">
+    <section class="intro">
+      <p class="course">資管 AI 科傳二乙</p>
+      <h1>課堂點名</h1>
+      <p class="subtitle">使用老師發給你的個人代碼登入，再輸入學號完成點名。</p>
+      <p class="event" id="event" hidden><span class="dot" aria-hidden="true"></span><span id="event-name"></span></p>
+    </section>
+    <section class="panel" aria-label="點名表單" id="panel" aria-busy="true">
+      <div id="waiting">
+        <h2 id="waiting-title">查看點名狀態</h2>
+        <p id="waiting-copy">正在連線。</p>
+        <button id="retry" type="button" hidden>重新整理狀態</button>
+      </div>
+      <form id="login" hidden>
+        <h2>學生登入</h2>
+        <label for="code">個人登入代碼</label>
+        <input id="code" name="code" type="text" maxlength="24" autocomplete="off"
+               autocapitalize="characters" spellcheck="false" placeholder="例如 ABCD-EFGH-JKLM" required>
+        <button type="submit">登入</button>
+      </form>
+      <form id="check-in" hidden>
+        <h2>確認學號</h2>
+        <label for="student-id">你的學號</label>
+        <input id="student-id" name="studentId" type="text" maxlength="36" autocomplete="off"
+               autocapitalize="characters" spellcheck="false" placeholder="輸入完整學號" required>
+        <button type="submit">確定點名</button>
+      </form>
+      <div id="success" hidden>
+        <span class="success-mark" aria-hidden="true">✓</span>
+        <h2 id="success-title" tabindex="-1">點名成功</h2>
+        <p id="recorded"></p>
+      </div>
+      <p class="feedback" id="feedback" role="alert" hidden></p>
+      <button class="text-button" type="button" id="logout" hidden>登出</button>
+    </section>
+  </main>
+</body>
+</html>

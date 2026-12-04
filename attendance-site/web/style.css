@@ -1,0 +1,119 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root {
+  color-scheme: light;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  color: #172d27;
+  background: #eef3ee;
+  --ink: #172d27;
+  --muted: #4b6259;
+  --green: #235744;
+  --line: #d1dfd5;
+  --light: #edf4ef;
+}
+body { margin: 0; min-width: 260px; min-height: 100vh; }
+.shell { width: min(100% - 3rem, 66rem); margin-inline: auto; }
+.header { border-bottom: 1px solid #344d45; background: #182d29; color: #f5fbf6; }
+.heading { display: flex; min-height: 4.5rem; align-items: center; gap: .8rem; font-weight: 700; }
+.mark, .success-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem;
+  aspect-ratio: 1;
+  border-radius: .65rem;
+  color: var(--ink);
+  background: #d4ebad;
+  font-size: 1.2rem;
+  font-weight: 800;
+  flex: none;
+}
+.composition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, 26rem);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  padding-block: clamp(3.75rem, 14vh, 10rem);
+}
+.course { margin: 0 0 .8rem; color: var(--green); font-weight: 760; letter-spacing: .1em; }
+h1 { margin: 0; font-size: clamp(2.65rem, 6.4vw, 5.2rem); line-height: 1.12; letter-spacing: -.045em; }
+h2 { margin: 0 0 1.15rem; font-size: 1.5rem; letter-spacing: -.02em; }
+p { line-height: 1.65; }
+.subtitle { max-width: 29ch; font-size: 1.075rem; color: var(--muted); margin: 1.35rem 0 0; }
+.event {
+  display: inline-flex;
+  gap: .6rem;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .3rem .9rem;
+  margin-top: 1.45rem;
+  color: var(--green);
+  font-weight: 700;
+}
+.dot { width: .55rem; aspect-ratio: 1; border-radius: 50%; background: #417554; flex: none; }
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: clamp(1.35rem, 4vw, 2.15rem);
+  box-shadow: 0 12px 28px #243d2e0c;
+}
+label { display: block; margin: 1.15rem 0 .5rem; font-size: .94rem; font-weight: 700; }
+input, select {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  min-height: 3rem;
+  padding: .65rem .8rem;
+  background: #f8fbf9;
+  color: var(--ink);
+  border: 1px solid #a7bdb0;
+  border-radius: .55rem;
+}
+input::placeholder { color: #566c62; }
+input[type="file"] { padding: .45rem; }
+button, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: .6rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .55rem;
+  color: #fff;
+  background: var(--green);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+form button { width: 100%; margin-top: 1.15rem; }
+button:hover, .button:hover { background: #174232; }
+button:focus-visible, .button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #679352; outline-offset: 3px; }
+button:disabled { opacity: .6; cursor: progress; }
+.secondary { background: var(--light); border-color: var(--line); color: var(--green); }
+.secondary:hover { background: #dceade; }
+.text-button { background: transparent; color: var(--green); padding-inline: 0; text-decoration: underline; }
+.text-button:hover { color: #102920; background: transparent; }
+.success-mark { margin-bottom: 1rem; }
+.feedback { color: #922c22; background: #fbeeea; border-radius: .55rem; padding: .7rem .9rem; margin: 1rem 0 0; }
+.feedback.good { color: var(--green); background: var(--light); }
+.teacher { padding-block: 3.75rem; }
+.teacher h1 { font-size: clamp(2.3rem, 5.5vw, 4rem); }
+.teacher-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+.copy-row { display: flex; gap: .5rem; }
+.copy-row input { min-width: 0; }
+.copy-row button { flex: none; }
+.hint, .filename { color: var(--muted); font-size: .9rem; }
+.filename { overflow-wrap: anywhere; margin-top: 1.4rem; }
+.tally strong { font-size: 2rem; }
+#leave-panel .hint { margin-bottom: 0; }
+@media (max-width: 700px) {
+  .shell { width: calc(100% - 2rem); }
+  .composition, .teacher-grid { grid-template-columns: 1fr; }
+  .composition { gap: 1.75rem; padding-block: 2.75rem; }
+  .teacher { padding-block: 2.75rem; }
+  .teacher-grid { margin-top: 1.8rem; }
+}
+

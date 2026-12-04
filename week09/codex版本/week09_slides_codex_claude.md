@@ -101,7 +101,7 @@ AI 協作：**先寫介面草案與可驗收的 Prompt**，再審查 AI 回覆
 |---|---|---|
 | <span class="tag blue">examples/…</span> | `examples/` | **第一部分：範例教學**——範例一抽象類別、範例二介面、範例三巢狀與匿名類別 |
 | <span class="tag green">starter/…</span> | `starter/` | **第二部分：作業說明**——抽象 Rover、SampleSource 報表、TODO 1–4 |
-| <span class="tag purple">ai/…</span> | `ai/` | E 段：教師撰寫的**模擬 AI 回覆**（參數型態錯誤） |
+| <span class="tag purple">ai/…</span> | `ai/` | E 段教師示範：模擬回覆的參數型態錯誤 |
 | <span class="tag brown">diagrams/…</span> | `diagrams/` | 類別圖；`*_claude` 為本份新繪，用來說明**與第八週的演進** |
 | <span class="tag gray">teacher/…</span> | `teacher/` | **附錄：教師用**——完整答案、通知示範、作業參考 |
 
@@ -153,7 +153,7 @@ AI 協作：**先寫介面草案與可驗收的 Prompt**，再審查 AI 回覆
 | | 範例三 巢狀類別、匿名類別（固定重量測試資料） | D | 約 5 分 |
 | **第二部分** <span class="tag green">starter/</span> | A 跑第八週基準 → B 抽象 Rover（TODO 1–2） | A、B | 第 1 節 |
 | | C 共用報表（TODO 3–4）、類別圖演進 | C | 第 2 節 |
-| | E Prompt 與模擬 AI 審查、F 看圖、G 保存 | E、F、G | 第 3 節 |
+| | E 實際提問與驗證 AI 回覆、F 看圖、G 保存 | E、F、G | 第 3 節 |
 | 課後 | 新增 `SampleBatch`，接上同一份報表 | 作業 | 20–30 分 |
 
 **每段都先寫預測，再編譯、執行、比對。** 編譯失敗時，先讀第一個與自己改動有關的錯誤。
@@ -1697,7 +1697,7 @@ public static void print(String label, SampleSource source)
 
 > 幫我寫地面站樣本報表。
 
-這句話太模糊：AI 不知道誰要用、要接哪些來源、怎樣算正確。沿用 C 段的人工草案，補齊四欄（3–5 句，寫入 `AI_USAGE.md`）：
+沿用 C 段的人工草案，用 3–5 句補齊四項需求，再送給 AI 審查。
 
 | 欄位 | 要說清楚的內容 |
 |---|---|
@@ -1706,7 +1706,7 @@ public static void print(String label, SampleSource source)
 | **限制** | 誰持有資料？讀取是否改狀態？報表要保留哪個參數型態？ |
 | **驗收案例** | 至少一種車與一種樣本盒，以及各自的預期輸出 |
 
-<span class="note">先保留自己的完成碼與草案，再看 AI 回覆；真實 AI 為選用，使用時另外記錄來源與人工驗證。</span>
+<span class="note">保留自己的完成碼與草案。在 AI_USAGE.md 寫下實際提問與收到的回覆。</span>
 
 <!--
 講者備註：學生交人工草案後，可投影 teacher_notes 的四欄示例：「地面站的 SampleReport.print 要同時讀取探測車與樣本盒。共同操作為 int getSamples()……完成任務的重型車印 重型探測車 樣本數=6，有 4 份的盒子印 樣本盒 樣本數=4。」
@@ -1718,7 +1718,7 @@ public static void print(String label, SampleSource source)
 
 <div class="ex"><span class="ai">ai/SampleReport.java</span><span class="dg">diagrams/ai_param_claude.svg</span></div>
 
-## E｜模擬 AI 回覆：「探測車已有 getSamples()，報表可以共用」
+## E｜教師示範：模擬 AI 回覆
 
 <div class="cols" style="grid-template-columns: 1fr 590px; gap: 22px;">
 <div>
@@ -1748,32 +1748,31 @@ public class SampleReport {
 </div>
 
 <!--
-講者備註：答案：heavy 可以（HeavyRover 是 Rover），tray、empty 不行（SampleTray 不是 Rover）。這份固定回覆用於審查，讓全班重現同一個問題。右圖為 Claude 新繪。
+講者備註：heavy 可以（HeavyRover 是 Rover），tray、empty 不行（SampleTray 不是 Rover）。JDK 22 的診斷含 SampleTray cannot be converted to Rover。恢復原本三個呼叫並改用 SampleSource 參數後，重跑會得到 6、4、0。這頁是教師示範。右圖為 Claude 新繪。
 -->
 
 ---
 
 <!-- _class: by-claude small -->
 
-<div class="ex"><span class="ai">ai/SampleReport.java</span><span class="st">→ java-09/ai-check/</span></div>
+<div class="ex"><span class="st">java-09/ai-check/</span><span class="st">AI_USAGE.md</span></div>
 
-## E｜在 ai-check 副本重現、修正、重測
+## E｜在 `ai-check/` 驗證自己的 AI 回覆
 
-1. 把已完成的 `src` 全部複製到 `java-09/ai-check/`，把其中的 `SampleReport.java` **換成模擬版本**。正式 `src` 不動。
-2. 在 `ai-check` 編譯 `javac -encoding UTF-8 -d out *.java`，記錄第一個診斷：
+1. 把已完成的 `src` Java 檔複製到 `ai-check/`。選一項 AI 建議，先預測結果。
+2. 在副本編譯並執行。保留重型車、樣本盒與空盒三個案例。
 
-```text
-SampleReportDemo.java:12: error: incompatible types: SampleTray cannot be converted to Rover
-        SampleReport.print("樣本盒", tray);
+```powershell
+javac -encoding UTF-8 -d out *.java
+java -cp out SampleReportDemo
 ```
 
-3. 暫時註解兩個樣本盒呼叫 → 重編譯執行：只印 `重型探測車 樣本數=6`（只有車的案例通過）。恢復兩個呼叫。
-4. **最小修正**：只把參數型態 `Rover` 改成 `SampleSource` → 重編譯、執行**同一個** `SampleReportDemo` → 三行回到 6、4、0。
+3. 有改動就用同一組案例重測。若保留原碼，寫出理由和實際輸出。
 
-**AI_USAGE.md 要有**：Prompt 摘要、預測、實際診斷、改了哪裡、重測結果、採納或拒絕的理由。
+**`AI_USAGE.md`** 記下這次實際提問、AI 回覆、採納判斷與驗證結果。
 
 <!--
-講者備註：JDK 22 實測：兩個錯誤（第 12、13 行）。重點：AI 宣稱「可以共用」不能代替編譯；用同一入口重測才看得出參數改動解決了什麼。模擬回覆是教師撰寫，紀錄時要標明來源。
+講者備註：編譯成功後再執行。若驗證時出現編譯錯誤，記第一個相關診斷，處理後重測。基準預期樣本數是 6、4、0。學生的紀錄只收本人在 E 段的實際 AI 互動與副本驗證。
 -->
 
 ---
@@ -1829,7 +1828,7 @@ SampleReportDemo.java:12: error: incompatible types: SampleTray cannot be conver
 <span class="note">遠端有問題時，先確認本機 commit 有完整成果，據實記錄原因。</span>
 
 <!--
-講者備註：日期換成實際上課日，沿用同一學期 repo，不在日期資料夾內再建巢狀 repo。模擬 AI 的證據放在報告即可，不必提交 ai-check。
+講者備註：日期換成實際上課日，沿用同一學期 repo，不在日期資料夾內再建巢狀 repo。E 段的 AI 互動與驗證證據寫在 AI_USAGE.md。
 -->
 
 ---
@@ -1875,7 +1874,7 @@ SampleReportDemo.java:12: error: incompatible types: SampleTray cannot be conver
 | 介面能否支援新來源 | `SampleBatch` 不改報表就能接上 |
 | 案例設計 | 能分辨正確值與漏算任一批；有零樣本或重讀 |
 | 預測與實測 | 差異有說明，不是只貼輸出 |
-| AI 修正 | 有實際診斷、最小修正與**同案例重測** |
+| AI 審查 | 有實際提問、回覆、採納判斷與執行結果，有改動就用原案例重測 |
 
 <!--
 講者備註：截止與繳交平台由教師公告。報告寫實際看到的差異與處理結果。

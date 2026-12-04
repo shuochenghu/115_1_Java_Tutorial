@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>課堂點名</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>物件導向程式設計與 AI 協作</h1>
+  <p class="sub">資管 AI 科傳二乙・課堂點名</p>
+
+  <!-- 1. 登入：輸入老師公布的點名代碼 -->
+  <section id="step-login" class="card">
+    <h2>登入點名</h2>
+    <label for="code">點名代碼（老師投影片上的 4 位數字）</label>
+    <input id="code" class="big" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
+    <button id="btn-login" class="block">登入</button>
+    <div id="login-msg" class="msg"></div>
+  </section>
+
+  <!-- 2. 輸入學號 -->
+  <section id="step-id" class="card hidden">
+    <h2 id="sess-title">輸入學號</h2>
+    <label for="sid">學號</label>
+    <input id="sid" type="text" autocomplete="off" autocapitalize="characters" placeholder="例如 A114222002">
+    <button id="btn-lookup" class="block">下一步</button>
+    <div id="id-msg" class="msg"></div>
+  </section>
+
+  <!-- 3. 確認身分 -->
+  <section id="step-confirm" class="card hidden">
+    <div class="confirm">
+      <div class="muted">請確認是你本人</div>
+      <div class="name" id="c-name"></div>
+      <div class="sid" id="c-sid"></div>
+    </div>
+    <button id="btn-confirm" class="block">確定點名</button>
+    <button id="btn-back" class="block ghost">不是我，重新輸入</button>
+    <div id="confirm-msg" class="msg"></div>
+  </section>
+
+  <!-- 4. 完成 -->
+  <section id="step-done" class="card hidden">
+    <div class="done">
+      <div class="mark">✓</div>
+      <div class="status" id="d-status"></div>
+      <div id="d-who"></div>
+      <div class="muted" id="d-time"></div>
+    </div>
+  </section>
+</main>
+<script src="/student.js"></script>
+</body>
+</html>

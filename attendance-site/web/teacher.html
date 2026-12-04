@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182d29">
+  <title>教師點名管理</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/teacher.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="shell heading">
+      <span class="mark" aria-hidden="true">✓</span>
+      <span>物件導向程式設計與 AI 協作</span>
+    </div>
+  </header>
+  <main class="shell teacher">
+    <section class="intro">
+      <p class="course">資管 AI 科傳二乙</p>
+      <h1>教師點名管理</h1>
+    </section>
+    <p class="feedback" id="feedback" role="alert" hidden></p>
+    <div class="teacher-grid">
+      <section class="panel">
+        <h2>點名場次</h2>
+        <p id="session-state" role="status">讀取點名資訊。</p>
+        <form id="start" hidden>
+          <label for="label">場次名稱</label>
+          <input id="label" name="label" maxlength="60" placeholder="例如 12/04 課堂點名" required>
+          <button type="submit">開啟點名</button>
+        </form>
+        <div id="active" hidden>
+          <p class="tally"><strong id="count">0</strong> / <span id="total">0</span> 人出席 · <span id="leave-count">0</span> 人請假</p>
+          <a class="button" href="/api/teacher/codes">下載個人代碼 CSV</a>
+          <p class="hint">請個別提供每位學生自己的登入代碼。</p>
+          <button type="button" id="close" class="secondary">結束點名</button>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>學生入口與 Excel</h2>
+        <label for="student-url">學生入口網址</label>
+        <div class="copy-row">
+          <input id="student-url" type="url" readonly value="">
+          <button class="secondary" type="button" id="copy">複製</button>
+        </div>
+        <p class="hint">請將網址提供給與教師電腦同一網路的學生。</p>
+        <p id="workbook-name" class="filename" hidden></p>
+        <form id="upload" hidden>
+          <label for="xlsx">載入點名名單</label>
+          <input id="xlsx" name="xlsx" type="file" accept=".xlsx" required>
+          <button type="submit">載入 Excel</button>
+        </form>
+        <a id="download" class="button secondary" href="/api/teacher/workbook" hidden>下載最新 Excel</a>
+      </section>
+      <section class="panel" id="leave-panel" hidden>
+        <h2>學生請假</h2>
+        <form id="leave">
+          <label for="leave-session">點名場次</label>
+          <select id="leave-session" name="sessionId" required></select>
+          <label for="leave-id">請假學生學號</label>
+          <input id="leave-id" name="studentId" type="text" maxlength="36" autocomplete="off"
+                 autocapitalize="characters" spellcheck="false" placeholder="輸入完整學號" required>
+          <p class="hint">若該生在此場次已登記出席，會更新為請假。</p>
+          <button type="submit">登記請假</button>
+        </form>
+        <p id="leave-result" role="status" hidden></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

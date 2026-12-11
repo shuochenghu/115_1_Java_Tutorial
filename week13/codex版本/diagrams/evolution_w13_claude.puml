@@ -1,0 +1,70 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam defaultFontName "Microsoft JhengHei"
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam classBorderColor #555555
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #B39B4D
+skinparam backgroundColor #FFFFFF
+hide circle
+hide empty members
+title 第 12 週 → 第 13 週：同一個校園列印情境，從「處理一筆」到「整理一批」
+
+legend top right
+  <back:#DFF3E3>　本週新寫　</back>  <back:#E3ECF8>　JDK 提供，本週新用　</back>  <back:#F4F4F4>　前幾週已會　</back>
+endlegend
+
+package "第 12 週 java-12（處理一筆申請、開一條執行緒）" #FAFAFA {
+  class PrintQuotaDemo #F4F4F4 {
+    for 迴圈逐筆 reserve
+    try / catch 在迴圈內
+  }
+  class PrintQuota #F4F4F4 {
+    - remaining : int
+    + reserve(copies : int) : void　throw
+  }
+  class PrintTask #F4F4F4 {
+    - label : String
+    + run() : void
+  }
+  interface Runnable <<JDK>> #F4F4F4 {
+    + run() : void
+  }
+  PrintQuotaDemo -right-> PrintQuota
+  PrintTask -right-|> Runnable
+}
+package "第 13 週 java-13（整理一批已審核的申請）" #FAFAFA {
+  class PrintReport #DFF3E3 {
+    + idsByLoop(...) : List<String>
+    + idsByStream(...) : List<String>
+    + totalApprovedPagesAtLeast(...) : long
+  }
+  class PrintRequest #DFF3E3 {
+    - id : String {final}
+    - pages : int {final}
+    - approved : boolean {final}
+  }
+  class RunnableDemo #DFF3E3 {
+    具名 PrintBanner
+    Lambda () -> ...
+  }
+  interface "Stream<T>" as ST #E3ECF8 {
+    filter / map / collect
+  }
+  interface "Predicate<T>" as P #E3ECF8 {
+    + test(t : T) : boolean
+  }
+  interface "Function<T, R>" as F #E3ECF8 {
+    + apply(t : T) : R
+  }
+  PrintReport -right-> PrintRequest : 讀 getter
+  PrintReport -down-> ST : requests.stream()
+  ST -down-> P : filter 需要
+  ST -down-> F : map 需要
+}
+PrintQuotaDemo -[#999999,dashed]down-> PrintReport : <color:#666666>for 迴圈 → 也能寫成 Stream</color>
+PrintQuota -[#999999,dashed]down-> PrintRequest : <color:#666666>審核結果已確定，只讀不改</color>
+PrintTask -[#999999,dashed]down-> RunnableDemo : <color:#666666>具名類別 → Lambda</color>
+@enduml

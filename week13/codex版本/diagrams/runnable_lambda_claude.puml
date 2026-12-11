@@ -1,0 +1,49 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam defaultFontName "Microsoft JhengHei"
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam classBorderColor #555555
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #B39B4D
+skinparam backgroundColor #FFFFFF
+hide circle
+hide empty members
+title RunnableDemo：同一個 Runnable 規格，兩種交出工作的寫法
+
+legend top right
+  <back:#DFF3E3>　本週新寫　</back>  <back:#E3ECF8>　JDK 提供，本週新用　</back>  <back:#F4F4F4>　前幾週已會　</back>
+endlegend
+
+interface Runnable <<JDK：java.lang>> #E3ECF8 {
+  + run() : void
+}
+class "RunnableDemo.PrintBanner" as PB #DFF3E3 {
+  + run() : void
+  --
+  印出「具名類別：準備報表」
+}
+class "Lambda 物件\n() -> System.out.println(&#34;Lambda：準備報表&#34;)" as L #DFF3E3 {
+  沒有類別名稱
+  --
+  箭頭右邊＝run() 的內容
+}
+class RunnableDemo #DFF3E3 {
+  + {static} main(args : String[]) : void
+  --
+  namedTask = new PrintBanner()
+  lambdaTask = () -> ...
+  namedTask.run(); lambdaTask.run();
+}
+PB ..|> Runnable : implements（自己寫類別）
+L ..|> Runnable : 編譯器依「目標型別」產生
+RunnableDemo ..> PB : 建立
+RunnableDemo ..> L : 建立
+note bottom of L
+  宣告變數時，型別寫的是 <b>Runnable</b>：
+  編譯器因此知道這段 Lambda 要當作 run()。
+  <b>()</b> 對應 run() 沒有參數；印一行字對應回傳 void。
+  只建立、不呼叫 → 什麼都不會印。
+end note
+@enduml

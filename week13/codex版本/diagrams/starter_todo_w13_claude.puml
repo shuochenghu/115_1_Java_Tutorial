@@ -1,0 +1,46 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam defaultFontName "Microsoft JhengHei"
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam classBorderColor #555555
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #B39B4D
+skinparam backgroundColor #FFFFFF
+hide circle
+hide empty members
+title 第 13 週 starter：兩個檔案、一個 main（紅字＝要由你完成）
+
+legend top right
+  <back:#FFE8D6>　有 TODO 的地方　</back>  <back:#F4F4F4>　已提供　</back>
+endlegend
+
+package "starter → 你的 java-13/src" #FAFAFA {
+  class PrintRequest #F4F4F4 {
+    - id : String　{final}
+    - pages : int　{final}
+    - approved : boolean　{final}
+    + PrintRequest(id, pages, approved)
+    + getId() : String
+    + getPages() : int
+    + isApproved() : boolean
+  }
+  class PrintReport #FFE8D6 {
+    + {static} main(args : String[]) : void　已提供（A1～A3 呼叫先註解）
+    ~ {static} reviewRule() : Predicate<PrintRequest>　<color:#C0392B><b>TODO A1</b>：一個 Lambda</color>
+    + {static} idsByLoop(requests, minPages) : List<String>　<color:#C0392B><b>TODO A2</b>：for 迴圈</color>
+    + {static} idsByStream(requests, minPages) : List<String>　<color:#C0392B><b>TODO A3</b>：Stream 管線</color>
+    ~ {static} sampleRequests() : List<PrintRequest>　已提供：固定六筆
+  }
+  PrintReport ..> PrintRequest : 只讀取 getter
+}
+note left of PrintReport
+  起始執行只印：
+  「尚未完成。請依講義完成 A1～A3，再啟用對應輸出。」
+  每完成一題：
+  取消 main 裡該題的註解 → 重新編譯 → 比對講義
+  課後作業再加一個方法：
+  totalApprovedPagesAtLeast(requests, minPages) : long
+end note
+@enduml

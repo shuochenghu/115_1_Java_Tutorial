@@ -1,0 +1,45 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam defaultFontName "Microsoft JhengHei"
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam classBorderColor #555555
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #B39B4D
+skinparam backgroundColor #FFFFFF
+hide circle
+hide empty members
+title 第 12 週留下的寫法：只為了一行工作，也要寫一整個類別
+
+package "第 12 週 threads（校園列印）" #FAFAFA {
+  interface Runnable <<JDK：java.lang>> #F4F4F4 {
+    + run() : void
+  }
+  class PrintTask #F4F4F4 {
+    - label : String
+    + PrintTask(label : String)
+    + run() : void
+  }
+  class ThreadStartDemo #F4F4F4 {
+    + {static} main(args : String[]) : void
+  }
+  class Thread <<JDK：java.lang>> #F4F4F4 {
+    + start() : void
+    + join() : void
+  }
+  PrintTask ..|> Runnable
+  ThreadStartDemo ..> PrintTask : new PrintTask("講義A")
+  ThreadStartDemo ..> Thread : start / join
+  Thread o--> "1" Runnable : 要執行的工作
+}
+note right of PrintTask
+  真正有用的只有 <b>run() 的內容</b>。
+  但要交出這段內容，必須：
+  ① 新增一個類別檔
+  ② 寫 implements Runnable
+  ③ 寫 @Override public void run()
+  ④ 再 new 一個物件
+  <b>本週問題：能不能只交出「內容」？</b>
+end note
+@enduml

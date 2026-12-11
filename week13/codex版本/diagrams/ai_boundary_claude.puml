@@ -1,0 +1,19 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName "Microsoft JhengHei"
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam rectangleBorderColor #555555
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #B39B4D
+title 模擬 AI 候選：只差一個字元 > 與 >=，差在「剛好等於門檻」的那幾筆
+
+rectangle "需求：頁數<b>至少</b>為門檻\n<b>getPages() >= minPages</b>\n門檻 3 → [P06, P02, P01]\n門檻 5 → [P02]" as OK #DFF3E3
+rectangle "AiCandidate：頁數<b>大於</b>門檻\n<b>getPages() > minPages</b>\n門檻 3 → [P02]\n門檻 5 → []" as BAD #FFE8D6
+rectangle "被漏掉的都是「剛好等於」：\nP06（3 頁）、P01（3 頁）在門檻 3\nP02（5 頁）在門檻 5" as MISS #FFFBEA
+rectangle "空清單 → 兩者都回傳 []\n（這個案例<b>抓不到</b>這個錯）" as EMPTY #F4F4F4
+OK -right-> BAD : AI 改寫
+BAD -down-> MISS : 比對完整清單
+BAD -down-> EMPTY : 比對空來源
+@enduml

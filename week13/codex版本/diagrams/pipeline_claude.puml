@@ -1,0 +1,30 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName "Microsoft JhengHei"
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam rectangleBorderColor #555555
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #B39B4D
+title 報表管線：每一段之後「元素型別」是什麼？（門檻 3，固定六筆）
+
+rectangle "<b>List<PrintRequest></b> requests\nP04(2,是) P06(3,是) P03(5,否)\nP02(5,是) P05(1,是) P01(3,是)" as S #F4F4F4
+rectangle "<b>Stream<PrintRequest></b>\n同樣六筆，依原順序流出" as A #E3ECF8
+rectangle "<b>Stream<PrintRequest></b>\nP06(3,是) P02(5,是) P01(3,是)" as B #E3ECF8
+rectangle "<b>Stream<String></b>\n三個 ID 字串：P06、P02、P01" as C #E3ECF8
+rectangle "<b>List<String></b>\n[P06, P02, P01]" as D #DFF3E3
+S -down-> A : .stream()\n來源
+A -down-> B : .filter(Predicate)\n已受理 且 頁數 >= minPages
+B -down-> C : .map(Function)\n取出 getId()
+C -down-> D : .collect(Collectors.toList())\n終端操作：真正開始處理
+note right of B
+  P04、P05 頁數不足 → 濾掉
+  P03 頁數夠但<b>未受理</b> → 濾掉
+end note
+note right of C
+  從這裡開始元素是 <b>String</b>，
+  已經沒有 getPages() 可以呼叫：
+  所以 filter 要放在 map <b>前面</b>
+end note
+@enduml

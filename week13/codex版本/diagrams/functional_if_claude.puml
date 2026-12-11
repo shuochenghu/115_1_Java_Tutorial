@@ -1,0 +1,42 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam defaultFontName "Microsoft JhengHei"
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam classBorderColor #555555
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #B39B4D
+skinparam backgroundColor #FFFFFF
+hide circle
+hide empty members
+title 功能介面：只有一個要實作的方法，Lambda 就是那個方法的內容
+
+legend top right
+  <back:#DFF3E3>　本週新寫　</back>  <back:#E3ECF8>　JDK 提供，本週新用　</back>  <back:#F4F4F4>　前幾週已會　</back>
+endlegend
+
+interface Runnable <<java.lang｜第 12 週>> #F4F4F4 {
+  + run() : void
+}
+interface "Predicate<T>" as P <<java.util.function｜本週>> #E3ECF8 {
+  + test(t : T) : boolean
+}
+interface "Function<T, R>" as F <<java.util.function｜本週>> #E3ECF8 {
+  + apply(t : T) : R
+}
+class "() -> System.out.println(&#34;Lambda：準備報表&#34;)" as L1 #DFF3E3
+class "request -> request.isApproved()\n&& request.getPages() >= 3" as L2 #DFF3E3
+class "request -> request.getId()" as L3 #DFF3E3
+L1 ..|> Runnable : 沒有參數、不回傳
+L2 ..|> P : T＝PrintRequest\n收一筆、回 boolean
+L3 ..|> F : T＝PrintRequest、R＝String\n收一筆、回 String
+note bottom of P
+  filter 需要的就是 Predicate：
+  「這一筆要不要留下？」
+end note
+note bottom of F
+  map 需要的就是 Function：
+  「這一筆要換成什麼值？」
+end note
+@enduml
